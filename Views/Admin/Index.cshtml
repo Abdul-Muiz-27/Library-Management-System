@@ -1,0 +1,77 @@
+@model Library_Management_System.ViewModels.Admin.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin dashboard";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="mb-1">Admin Dashboard</h1>
+        <p class="text-muted mb-0">Read-only system overview</p>
+    </div>
+    <a asp-controller="AdminAccounts" asp-action="Index" class="btn btn-outline-primary">Manage accounts</a>
+</div>
+
+<section class="mb-4" aria-labelledby="accounts-heading">
+    <h2 id="accounts-heading" class="h4">Account Overview</h2>
+    <div class="row g-3">
+        <div class="col-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="text-muted">Total accounts</div><div class="display-6">@Model.TotalAccounts</div></div></div></div>
+        <div class="col-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="text-muted">Active accounts</div><div class="display-6">@Model.ActiveAccounts</div></div></div></div>
+        <div class="col-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="text-muted">Deactivated accounts</div><div class="display-6">@Model.DeactivatedAccounts</div></div></div></div>
+        <div class="col-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="text-muted">Admin accounts</div><div class="display-6">@Model.AdminAccounts</div></div></div></div>
+        <div class="col-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="text-muted">Librarian accounts</div><div class="display-6">@Model.LibrarianAccounts</div></div></div></div>
+        <div class="col-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="text-muted">User accounts</div><div class="display-6">@Model.UserAccounts</div></div></div></div>
+    </div>
+</section>
+
+<section class="mb-4" aria-labelledby="library-heading">
+    <h2 id="library-heading" class="h4">Library Overview</h2>
+    <div class="row g-3">
+        <div class="col-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="text-muted">Active book titles</div><div class="display-6">@Model.ActiveBookTitles</div></div></div></div>
+        <div class="col-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="text-muted">Physical copies</div><div class="display-6">@Model.TotalPhysicalCopies</div></div></div></div>
+        <div class="col-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="text-muted">Available copies</div><div class="display-6">@Model.AvailableCopies</div></div></div></div>
+        <div class="col-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="text-muted">Borrowed copies</div><div class="display-6">@Model.BorrowedCopies</div></div></div></div>
+        <div class="col-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="text-muted">Active borrowings</div><div class="display-6">@Model.ActiveBorrowings</div></div></div></div>
+        <div class="col-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="text-muted">Overdue active borrowings</div><div class="display-6">@Model.OverdueActiveBorrowings</div></div></div></div>
+    </div>
+</section>
+
+<section class="mb-4" aria-labelledby="fines-heading">
+    <h2 id="fines-heading" class="h4">Fine Overview</h2>
+    <div class="row g-3">
+        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted">Fine accounts</div><div class="display-6">@Model.TotalFineAccounts</div></div></div></div>
+        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted">Paid</div><div class="display-6">@Model.PaidFineAccounts</div></div></div></div>
+        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted">Unpaid</div><div class="display-6">@Model.UnpaidFineAccounts</div></div></div></div>
+        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted">Outstanding unpaid balance</div><div class="display-6">@Model.UnpaidFineBalance.ToString("0.00")</div></div></div></div>
+    </div>
+</section>
+
+<section aria-labelledby="audit-heading">
+    <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+        <h2 id="audit-heading" class="h4">Recent Audit Activity</h2>
+        <span class="text-muted small">Times shown in @Model.PakistanTimeZoneName</span>
+    </div>
+    @if (Model.RecentAuditActivity.Count == 0)
+    {
+        <p class="text-muted">There is no audit activity to display.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead><tr><th>Actor</th><th>Action</th><th>Entity</th><th>Record</th><th>Occurred (PKT)</th></tr></thead>
+                <tbody>
+                @foreach (var audit in Model.RecentAuditActivity)
+                {
+                    <tr>
+                        <td>@audit.ActorName</td>
+                        <td>@audit.Action</td>
+                        <td>@audit.EntityType</td>
+                        <td>@audit.RecordIdentifier</td>
+                        <td>@audit.OccurredAtPakistan.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

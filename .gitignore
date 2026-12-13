@@ -1,0 +1,77 @@
+# Build outputs
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+**/publish/
+artifacts/
+TestResults/
+*.trx
+coverage/
+coverage.*
+*.dll
+*.exe
+*.pdb
+*.msi
+*.nupkg
+
+# Visual Studio and editor-local files
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.swp
+*.swo
+
+# Local and production configuration; keep the safe example file
+appsettings.Development.json
+appsettings.Production.json
+appsettings.*.local.json
+appsettings.Local.json
+.env
+.env.*
+!.env.example
+secrets.json
+secrets.*.json
+
+# Certificates, private keys, and credentials
+*.pfx
+*.p12
+*.key
+*.pem
+*.cer
+*.crt
+*.jks
+*.keystore
+credentials*
+*.credential
+*.secret
+*.publishsettings
+*.pubxml.user
+Properties/PublishProfiles/
+
+# Database files, exports, and backups
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.bacpac
+*.dacpac
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+
+# Logs, caches, temporary and OS files
+*.log
+*.tmp
+*.temp
+*.cache
+*.pid
+*.stackdump
+.DS_Store
+Thumbs.db
+desktop.ini

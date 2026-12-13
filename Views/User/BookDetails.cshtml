@@ -1,0 +1,18 @@
+@model Library_Management_System.ViewModels.User.CatalogBookDetailsViewModel
+@{
+    ViewData["Title"] = "Book details";
+}
+<a asp-action="Catalog" class="btn btn-link px-0">&larr; Back to catalog</a>
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2"><div><h1>@Model.Title</h1>@if (!string.IsNullOrWhiteSpace(Model.Subtitle)) { <p class="lead">@Model.Subtitle</p> }</div><div class="text-end"><div class="h4 mb-1">@Model.AvailableCopies available</div><div class="text-muted">of @Model.TotalCopies physical copies</div></div></div>
+<dl class="row mt-4">
+    <dt class="col-sm-3">ISBN</dt><dd class="col-sm-9">@Model.ISBN</dd>
+    <dt class="col-sm-3">Author names</dt><dd class="col-sm-9">@(Model.AuthorNames ?? "—")</dd>
+    <dt class="col-sm-3">Category</dt><dd class="col-sm-9">@(Model.Category ?? "—")</dd>
+    <dt class="col-sm-3">Publisher</dt><dd class="col-sm-9">@(Model.Publisher ?? "—")</dd>
+    <dt class="col-sm-3">Edition</dt><dd class="col-sm-9">@(Model.Edition ?? "—")</dd>
+    <dt class="col-sm-3">Publication year</dt><dd class="col-sm-9">@(Model.PublicationYear?.ToString() ?? "—")</dd>
+    <dt class="col-sm-3">Language</dt><dd class="col-sm-9">@(Model.Language ?? "—")</dd>
+    <dt class="col-sm-3">Current price</dt><dd class="col-sm-9">@Model.CurrentPrice.ToString("0.00")</dd>
+    <dt class="col-sm-3">Description</dt><dd class="col-sm-9">@(Model.Description ?? "—")</dd>
+</dl>
+<p class="small text-muted">Availability reflects physical copies currently marked Available.</p>

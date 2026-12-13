@@ -1,0 +1,18 @@
+@model Library_Management_System.ViewModels.User.UserBorrowingsViewModel
+@{
+    ViewData["Title"] = "Current loans";
+}
+<div class="d-flex justify-content-between align-items-center mb-3"><div><h1 class="mb-1">Current loans</h1><p class="text-muted mb-0">Times shown in @Model.PakistanTimeZoneName</p></div><a asp-action="Index" class="btn btn-outline-secondary">My library</a></div>
+@if (Model.Borrowings.Count == 0)
+{
+    <div class="alert alert-light border">You have no active borrowings.</div>
+}
+else
+{
+    <div class="table-responsive"><table class="table table-striped align-middle"><thead><tr><th>Book</th><th>ISBN</th><th>Copy</th><th>Issued (PKT)</th><th>Due (PKT)</th><th>Status</th></tr></thead><tbody>
+    @foreach (var item in Model.Borrowings)
+    {
+        <tr><td>@item.BookTitle</td><td>@item.ISBN</td><td>@item.AccessionNumber</td><td>@item.IssuedAtPakistan.ToString("yyyy-MM-dd HH:mm")</td><td>@item.DueAtPakistan.ToString("yyyy-MM-dd HH:mm")</td><td><span class="badge @(item.IsOverdue ? "text-bg-danger" : "text-bg-primary")">@item.TimeStatusText</span></td></tr>
+    }
+    </tbody></table></div>
+}

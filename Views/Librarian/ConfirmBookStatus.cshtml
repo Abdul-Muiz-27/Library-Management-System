@@ -1,0 +1,14 @@
+@model Library_Management_System.ViewModels.Librarian.BookStatusConfirmationViewModel
+@{
+    ViewData["Title"] = Model.Activate ? "Reactivate book" : "Deactivate book";
+}
+<h1>@(Model.Activate ? "Reactivate book" : "Deactivate book")</h1>
+<div class="alert alert-info">@(Model.Activate ? "This book will be active for future library operations." : "The title will be inactive for future borrowing. Its physical copies and history will remain unchanged.")</div>
+<p>Confirm this change for <strong>@Model.Title</strong>?</p>
+<form asp-action="ChangeBookStatus" asp-route-id="@Model.BookId" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="activate" value="@Model.Activate.ToString().ToLowerInvariant()" />
+    <input type="hidden" name="confirm" value="true" />
+    <button type="submit" class="btn @(Model.Activate ? "btn-success" : "btn-warning")">Confirm</button>
+    <a asp-action="Details" asp-route-id="@Model.BookId" class="btn btn-outline-secondary">Cancel</a>
+</form>

@@ -1,0 +1,32 @@
+@model Library_Management_System.ViewModels.Librarian.IssueConfirmationViewModel
+@{
+    ViewData["Title"] = "Confirm issue";
+}
+<h1>Review book issue</h1>
+@if (!string.IsNullOrWhiteSpace(Model.OperationError)) { <div class="alert alert-danger" role="alert">@Model.OperationError</div> }
+@if (!Model.IsEligible)
+{
+    <div class="alert alert-warning"><strong>This issue cannot be confirmed.</strong><ul class="mb-0 mt-2">@foreach (var message in Model.EligibilityMessages) { <li>@message</li> }</ul></div>
+}
+<dl class="row mt-3">
+    <dt class="col-sm-3">Borrower</dt><dd class="col-sm-9">@Model.UserName (@(Model.Email ?? "No email"))</dd>
+    <dt class="col-sm-3">Book title</dt><dd class="col-sm-9">@Model.Title</dd>
+    <dt class="col-sm-3">ISBN</dt><dd class="col-sm-9">@Model.ISBN</dd>
+    <dt class="col-sm-3">Physical copy</dt><dd class="col-sm-9">@Model.AccessionNumber</dd>
+    <dt class="col-sm-3">Current price snapshot</dt><dd class="col-sm-9">@Model.CurrentPrice.ToString("0.00")</dd>
+    <dt class="col-sm-3">Borrowing period</dt><dd class="col-sm-9">14 days from the server-recorded issue time</dd>
+</dl>
+@if (Model.IsEligible)
+{
+    <form asp-action="ConfirmIssue" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="UserId" />
+        <input type="hidden" asp-for="BookCopyId" />
+        <button type="submit" class="btn btn-primary">Confirm issue</button>
+        <a asp-action="SelectIssueUser" asp-route-userId="@Model.UserId" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+}
+else
+{
+    <a asp-action="SelectIssueUser" asp-route-userId="@Model.UserId" class="btn btn-outline-secondary">Back to selection</a>
+}

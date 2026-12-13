@@ -1,0 +1,18 @@
+@model Library_Management_System.ViewModels.User.UserBorrowingsViewModel
+@{
+    ViewData["Title"] = "Borrowing history";
+}
+<div class="d-flex justify-content-between align-items-center mb-3"><div><h1 class="mb-1">Borrowing history</h1><p class="text-muted mb-0">Times shown in @Model.PakistanTimeZoneName</p></div><a asp-action="Index" class="btn btn-outline-secondary">My library</a></div>
+@if (Model.Borrowings.Count == 0)
+{
+    <div class="alert alert-light border">You have no borrowing history yet.</div>
+}
+else
+{
+    <div class="table-responsive"><table class="table table-striped align-middle"><thead><tr><th>Book</th><th>Accession number</th><th>Issued (PKT)</th><th>Due (PKT)</th><th>Returned (PKT)</th><th>Status</th></tr></thead><tbody>
+    @foreach (var item in Model.Borrowings)
+    {
+        <tr><td><div class="fw-semibold">@item.BookTitle</div><div class="small text-muted">ISBN @item.ISBN</div></td><td>@item.AccessionNumber</td><td>@item.IssuedAtPakistan.ToString("yyyy-MM-dd HH:mm")</td><td>@item.DueAtPakistan.ToString("yyyy-MM-dd HH:mm")</td><td>@(item.ReturnedAtPakistan?.ToString("yyyy-MM-dd HH:mm") ?? "—")</td><td><span class="badge @(item.Status == "Returned" ? "text-bg-secondary" : "text-bg-primary")">@item.Status</span></td></tr>
+    }
+    </tbody></table></div>
+}

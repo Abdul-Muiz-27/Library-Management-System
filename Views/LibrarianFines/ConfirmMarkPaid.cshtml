@@ -1,0 +1,33 @@
+@model Library_Management_System.ViewModels.Librarian.MarkFinePaidViewModel
+@{
+    ViewData["Title"] = "Confirm fine paid";
+}
+
+<h1>Confirm fine marked Paid</h1>
+@if (!string.IsNullOrWhiteSpace(Model.Message))
+{
+    <div class="alert alert-warning" role="alert">@Model.Message</div>
+}
+
+<div class="alert alert-info">
+    The full outstanding amount must already have been received in cash outside the application. This action only updates the fine account; the application does not process or record the cash transaction.
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Borrower</dt><dd class="col-sm-9">@Model.BorrowerUserName</dd>
+    <dt class="col-sm-3">Book</dt><dd class="col-sm-9">@Model.BookTitle</dd>
+    <dt class="col-sm-3">Physical copy</dt><dd class="col-sm-9">@Model.AccessionNumber</dd>
+    <dt class="col-sm-3">Full outstanding amount</dt><dd class="col-sm-9">@Model.OutstandingAmount.ToString("0.00")</dd>
+</dl>
+
+<form asp-action="MarkPaid" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="FineId" />
+    <input type="hidden" asp-for="ConfirmationToken" />
+    <div class="form-check mb-3">
+        <input asp-for="ConfirmCashReceived" class="form-check-input" />
+        <label asp-for="ConfirmCashReceived" class="form-check-label">I confirm the full amount shown above has already been received in cash outside the application.</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Confirm fine as Paid</button>
+    <a asp-action="Details" asp-route-id="@Model.FineId" class="btn btn-outline-secondary">Cancel</a>
+</form>

@@ -1,0 +1,33 @@
+@model Library_Management_System.ViewModels.User.UserFineListViewModel
+@{
+    ViewData["Title"] = "My fines";
+}
+<div class="d-flex justify-content-between align-items-center mb-3"><div><h1 class="mb-1">My fines</h1><p class="text-muted mb-0">Fine accounts are shown by physical copy. Times shown in @Model.PakistanTimeZoneName</p></div><a asp-action="Index" class="btn btn-outline-secondary">My library</a></div>
+@if (Model.Fines.Count == 0)
+{
+    <div class="alert alert-light border">You have no fine accounts.</div>
+}
+else
+{
+    @foreach (var fine in Model.Fines)
+    {
+        <section class="card mb-3"><div class="card-body">
+            <div class="d-flex flex-wrap justify-content-between gap-2"><div><h2 class="h5 mb-1">@fine.BookTitle</h2><div class="text-muted">Copy @fine.AccessionNumber</div></div>
+                <div class="text-end"><span class="badge @(fine.Status == "Paid" ? "text-bg-success" : "text-bg-warning")">@fine.Status</span><div class="fw-semibold mt-1">Outstanding: @fine.OutstandingAmount.ToString("0.00")</div></div>
+            </div>
+            <div class="small text-muted mt-2">Fine account recorded @fine.CreatedAtPakistan.ToString("yyyy-MM-dd HH:mm") PKT</div>
+            @if (fine.Charges.Count > 0)
+            {
+                <details class="mt-3"><summary>Charge details (@fine.Charges.Count)</summary>
+                    <div class="table-responsive mt-2"><table class="table table-sm"><thead><tr><th>Calculated (PKT)</th><th>Completed overdue hours</th><th>Book-price snapshot</th><th>Rate snapshot</th><th>Charge</th></tr></thead><tbody>
+                    @foreach (var charge in fine.Charges)
+                    {
+                        <tr><td>@charge.CalculatedAtPakistan.ToString("yyyy-MM-dd HH:mm")</td><td>@charge.CompletedOverdueHours</td><td>@charge.BookPriceSnapshot.ToString("0.00")</td><td>@charge.FineRateSnapshot.ToString("P2")</td><td>@charge.ChargeAmount.ToString("0.00")</td></tr>
+                    }
+                    </tbody></table></div>
+                </details>
+            }
+        </div></section>
+    }
+}
+<p class="small text-muted">Cash payments are handled outside this application. This page shows the stored account balance and status.</p>

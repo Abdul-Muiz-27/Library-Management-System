@@ -1,0 +1,26 @@
+@model Library_Management_System.ViewModels.Librarian.BookFormViewModel
+@{
+    var editing = Model.BookId.HasValue;
+    ViewData["Title"] = editing ? "Edit book" : "Add book";
+}
+<h1>@(editing ? "Edit book title" : "Add book title")</h1>
+<p class="text-muted">Book details are stored with the title. Author names are descriptive text; separate author records are not created.</p>
+<form asp-action="@(editing ? "EditBook" : "CreateBook")" asp-route-id="@Model.BookId" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="row g-3">
+        <div class="col-md-4"><label asp-for="ISBN" class="form-label"></label><input asp-for="ISBN" class="form-control" maxlength="20" /><span asp-validation-for="ISBN" class="text-danger"></span></div>
+        <div class="col-md-8"><label asp-for="Title" class="form-label"></label><input asp-for="Title" class="form-control" maxlength="300" /><span asp-validation-for="Title" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="AuthorNames" class="form-label"></label><input asp-for="AuthorNames" class="form-control" maxlength="1000" placeholder="For multiple authors, separate names with semicolons" /><div class="form-text">Example: A. Author; B. Writer</div><span asp-validation-for="AuthorNames" class="text-danger"></span></div>
+        <div class="col-md-3"><label asp-for="Category" class="form-label"></label><input asp-for="Category" class="form-control" maxlength="100" /><span asp-validation-for="Category" class="text-danger"></span></div>
+        <div class="col-md-3"><label asp-for="Publisher" class="form-label"></label><input asp-for="Publisher" class="form-control" maxlength="200" /><span asp-validation-for="Publisher" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Subtitle" class="form-label"></label><input asp-for="Subtitle" class="form-control" maxlength="300" /><span asp-validation-for="Subtitle" class="text-danger"></span></div>
+        <div class="col-md-3"><label asp-for="Edition" class="form-label"></label><input asp-for="Edition" class="form-control" maxlength="50" /><span asp-validation-for="Edition" class="text-danger"></span></div>
+        <div class="col-md-3"><label asp-for="PublicationYear" class="form-label"></label><input asp-for="PublicationYear" class="form-control" type="number" /><span asp-validation-for="PublicationYear" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Language" class="form-label"></label><input asp-for="Language" class="form-control" maxlength="50" /><span asp-validation-for="Language" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="CurrentPrice" class="form-label"></label><input asp-for="CurrentPrice" class="form-control" type="number" min="0.01" step="0.01" /><div class="form-text">Greater than zero; stored to two decimal places. No business-defined price cap.</div><span asp-validation-for="CurrentPrice" class="text-danger"></span></div>
+        <div class="col-12"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="4" maxlength="2000"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+    </div>
+    <div class="mt-4"><button type="submit" class="btn btn-primary">@(editing ? "Save changes" : "Create book")</button> <a asp-action="@(editing ? "Details" : "Index")" asp-route-id="@Model.BookId" class="btn btn-outline-secondary">Cancel</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

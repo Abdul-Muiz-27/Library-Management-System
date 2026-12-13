@@ -1,0 +1,28 @@
+@model Library_Management_System.ViewModels.User.BookCatalogViewModel
+@{
+    ViewData["Title"] = "Book catalog";
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><h1 class="mb-1">Book catalog</h1><p class="text-muted mb-0">Browse active titles and current physical-copy availability.</p></div><a asp-action="Index" class="btn btn-outline-secondary">My library</a></div>
+<form method="get" asp-action="Catalog" class="row g-2 mb-4">
+    <div class="col-md-8"><label for="search" class="visually-hidden">Search books</label><input id="search" name="search" value="@Model.Search" class="form-control" placeholder="Search title, ISBN, author, category, or publisher" /></div>
+    <div class="col-auto"><button type="submit" class="btn btn-primary">Search</button><a asp-action="Catalog" class="btn btn-link">Clear</a></div>
+</form>
+@if (Model.Books.Count == 0)
+{
+    <div class="alert alert-light border">No active books match your search.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+    @foreach (var book in Model.Books)
+    {
+        <div class="col"><article class="card h-100"><div class="card-body d-flex flex-column">
+            <h2 class="h5 card-title"><a asp-action="BookDetails" asp-route-id="@book.BookId" class="text-decoration-none">@book.Title</a></h2>
+            <p class="small text-muted mb-1">@book.AuthorNames</p>
+            <p class="small mb-1">ISBN @book.ISBN</p>
+            <p class="small text-muted">@(book.Category ?? "Category not specified") · @(book.Publisher ?? "Publisher not specified")</p>
+            <div class="mt-auto d-flex justify-content-between align-items-center"><span>@book.AvailableCopies available of @book.TotalCopies copies</span><a asp-action="BookDetails" asp-route-id="@book.BookId" class="btn btn-sm btn-outline-primary">Details</a></div>
+        </div></article></div>
+    }
+    </div>
+}

@@ -1,0 +1,36 @@
+@model Library_Management_System.ViewModels.Librarian.SelectIssueUserViewModel
+@{
+    ViewData["Title"] = "Check borrowing eligibility";
+}
+<div class="d-flex justify-content-between align-items-start gap-2 mb-3"><div><h1 class="mb-1">Check borrowing eligibility</h1><p class="text-muted mb-0">@Model.UserName · @(Model.Email ?? "No email")</p></div><a asp-action="IssueBook" class="btn btn-outline-secondary">Choose another User</a></div>
+@if (Model.IsEligible)
+{
+    <div class="alert alert-success">This account currently meets the User borrowing rules. The system will recheck all conditions when the issue is confirmed.</div>
+}
+else
+{
+    <div class="alert alert-danger"><strong>This account cannot borrow right now.</strong><ul class="mb-0 mt-2">@foreach (var message in Model.EligibilityMessages) { <li>@message</li> }</ul></div>
+}
+<div class="card mb-4"><div class="card-body"><strong>Active borrowings:</strong> @Model.ActiveBorrowingCount of 3</div></div>
+<h2 class="h4">Choose an available physical copy</h2>
+<form method="get" asp-action="SelectIssueUser" class="row g-2 mb-3">
+    <input type="hidden" name="userId" value="@Model.UserId" />
+    <div class="col-md-7"><label for="copySearch" class="visually-hidden">Search physical copies</label><input id="copySearch" name="copySearch" value="@Model.CopySearch" class="form-control" placeholder="Search accession number, title, or ISBN" /></div>
+    <div class="col-auto"><button type="submit" class="btn btn-outline-primary">Search copies</button><a asp-action="SelectIssueUser" asp-route-userId="@Model.UserId" class="btn btn-link">Clear</a></div>
+</form>
+@if (Model.AvailableCopies.Count == 0)
+{
+    <p class="text-muted">No available physical copies match this search.</p>
+}
+else
+{
+    <div class="table-responsive"><table class="table table-striped align-middle"><thead><tr><th>Accession number</th><th>Title</th><th>ISBN</th><th>Current price</th><th></th></tr></thead><tbody>
+    @foreach (var copy in Model.AvailableCopies)
+    {
+        <tr><td>@copy.AccessionNumber</td><td>@copy.Title</td><td>@copy.ISBN</td><td>@copy.CurrentPrice.ToString("0.00")</td><td>
+            @if (Model.IsEligible) { <a asp-action="ConfirmIssue" asp-route-userId="@Model.UserId" asp-route-bookCopyId="@copy.BookCopyId" class="btn btn-sm btn-primary">Review issue</a> }
+            else { <button class="btn btn-sm btn-primary" disabled>Review issue</button> }
+        </td></tr>
+    }
+    </tbody></table></div>
+}

@@ -1,0 +1,29 @@
+@model Library_Management_System.ViewModels.Admin.AccountConfirmationViewModel
+@{
+    ViewData["Title"] = "Delete account";
+}
+
+<h1>Delete account</h1>
+<p>Permanently delete <strong>@Model.UserName</strong>?</p>
+@if (Model.HasTransactionHistory)
+{
+    <div class="alert alert-warning" role="alert">
+        This account has borrowing, fine, or related transaction history and cannot be deleted. Deactivate it instead.
+    </div>
+    <a asp-action="@(Model.IsActive ? "Deactivate" : "Reactivate")" asp-route-id="@Model.Id" class="btn btn-outline-primary">@(Model.IsActive ? "Deactivate account" : "Reactivate account")</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to accounts</a>
+}
+else
+{
+    <p class="text-danger">This action cannot be undone. Audit history will be preserved.</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="form-check mb-3">
+            <input asp-for="Confirm" class="form-check-input" />
+            <label asp-for="Confirm" class="form-check-label"></label>
+        </div>
+        <button type="submit" class="btn btn-danger">Delete account</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+}

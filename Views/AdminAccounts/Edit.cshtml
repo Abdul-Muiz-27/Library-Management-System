@@ -1,0 +1,40 @@
+@model Library_Management_System.ViewModels.Admin.AccountEditViewModel
+@{
+    ViewData["Title"] = "Edit account";
+    var isAdminAccount = ViewData["IsAdminAccount"] as bool? == true;
+}
+
+<h1>Edit account</h1>
+<form asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="UserName" class="form-label"></label>
+        <input asp-for="UserName" class="form-control" autocomplete="username" />
+        <span asp-validation-for="UserName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" autocomplete="email" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    @if (isAdminAccount)
+    {
+        <p><strong>Role:</strong> Admin. Admin role assignments cannot be changed here.</p>
+        <input asp-for="Role" type="hidden" />
+    }
+    else
+    {
+        <div class="mb-3">
+            <label asp-for="Role" class="form-label"></label>
+            <select asp-for="Role" class="form-select">
+                <option value="Librarian">Librarian</option>
+                <option value="User">User</option>
+            </select>
+            <span asp-validation-for="Role" class="text-danger"></span>
+        </div>
+    }
+    <button type="submit" class="btn btn-primary">Save changes</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

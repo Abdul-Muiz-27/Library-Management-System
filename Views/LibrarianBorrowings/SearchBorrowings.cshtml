@@ -1,0 +1,17 @@
+@model Library_Management_System.ViewModels.Librarian.BorrowingSearchViewModel
+@{
+    ViewData["Title"] = "Borrowing search";
+}
+<div class="d-flex justify-content-between align-items-start gap-2 mb-3"><div><h1 class="mb-1">Borrowing search</h1><p class="text-muted mb-0">Search all borrowing records. Times shown in @Model.PakistanTimeZoneName.</p></div><a asp-action="IssueBook" class="btn btn-primary">Issue a copy</a></div>
+<form method="get" asp-action="SearchBorrowings" class="row g-2 mb-3"><div class="col-md-7"><label for="search" class="visually-hidden">Search borrowing records</label><input id="search" name="search" value="@Model.Search" class="form-control" placeholder="Search borrower, accession number, title, or ISBN" /></div><div class="col-auto"><button class="btn btn-outline-primary">Search</button><a asp-action="SearchBorrowings" class="btn btn-link">Clear</a></div></form>
+@if (Model.Borrowings.Count == 0) { <p class="text-muted">No borrowing records match this search.</p> }
+else
+{
+    <div class="table-responsive"><table class="table table-striped align-middle"><thead><tr><th>Borrower</th><th>Book</th><th>Copy</th><th>Issued (PKT)</th><th>Due (PKT)</th><th>Status</th><th></th></tr></thead><tbody>
+    @foreach (var row in Model.Borrowings)
+    {
+        <tr><td>@row.BorrowerName</td><td><div class="fw-semibold">@row.Title</div><small class="text-muted">@row.ISBN</small></td><td>@row.AccessionNumber</td><td>@row.IssuedAtPakistan.ToString("yyyy-MM-dd HH:mm")</td><td>@row.DueAtPakistan.ToString("yyyy-MM-dd HH:mm")</td><td><span class="badge @(row.Status == "Active" ? "text-bg-primary" : "text-bg-secondary")">@row.Status</span></td><td><a asp-action="Details" asp-route-id="@row.BorrowingId" class="btn btn-sm btn-outline-primary">Details</a></td></tr>
+    }
+    </tbody></table></div>
+}
+<p class="small text-muted">Showing at most 500 most recent matching records.</p>

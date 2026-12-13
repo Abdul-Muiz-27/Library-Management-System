@@ -1,0 +1,33 @@
+@model Library_Management_System.ViewModels.User.UserDashboardViewModel
+@{
+    ViewData["Title"] = "My library";
+}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+    <div><h1 class="mb-1">My library</h1><p class="text-muted mb-0">Your current loans and account overview.</p></div>
+    <a asp-action="Catalog" class="btn btn-primary">Browse book catalog</a>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><div class="text-muted">Currently borrowed</div><div class="display-6">@Model.ActiveBorrowings.Count</div><a asp-action="ActiveBorrowings">View current loans</a></div></div></div>
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><div class="text-muted">Returned loans</div><div class="display-6">@Model.ReturnedBorrowingCount</div><a asp-action="History">View borrowing history</a></div></div></div>
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><div class="text-muted">Fine accounts</div><div class="display-6">@Model.FineAccountCount</div><a asp-action="Fines">View fine details</a></div></div></div>
+</div>
+<div class="d-flex justify-content-between align-items-center mb-2"><h2 class="h4 mb-0">Current loans</h2><span class="small text-muted">Times shown in @Model.PakistanTimeZoneName</span></div>
+@if (Model.ActiveBorrowings.Count == 0)
+{
+    <div class="alert alert-light border">You have no active borrowings.</div>
+}
+else
+{
+    <div class="table-responsive"><table class="table table-striped align-middle">
+        <thead><tr><th>Book</th><th>Copy</th><th>Issued</th><th>Due</th><th>Time status</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model.ActiveBorrowings)
+        {
+            <tr><td><span class="fw-semibold">@item.BookTitle</span><div class="small text-muted">ISBN @item.ISBN</div></td>
+                <td>@item.AccessionNumber</td><td>@item.IssuedAtPakistan.ToString("yyyy-MM-dd HH:mm")</td><td>@item.DueAtPakistan.ToString("yyyy-MM-dd HH:mm")</td>
+                <td><span class="badge @(item.IsOverdue ? "text-bg-danger" : "text-bg-primary")">@item.TimeStatusText</span></td></tr>
+        }
+        </tbody>
+    </table></div>
+}
+<p class="small text-muted">This dashboard is read-only. Contact a Librarian for borrowing or return assistance.</p>

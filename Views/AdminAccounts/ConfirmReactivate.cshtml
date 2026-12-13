@@ -1,0 +1,17 @@
+@model Library_Management_System.ViewModels.Admin.AccountConfirmationViewModel
+@{
+    ViewData["Title"] = "Reactivate account";
+}
+
+<h1>Reactivate account</h1>
+<p>Reactivate <strong>@Model.UserName</strong>? Its existing role will be preserved. The user will need to sign in again.</p>
+<form asp-action="Reactivate" asp-route-id="@Model.Id" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="form-check mb-3">
+        <input asp-for="Confirm" class="form-check-input" />
+        <label asp-for="Confirm" class="form-check-label"></label>
+    </div>
+    <button type="submit" class="btn btn-success">Reactivate account</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

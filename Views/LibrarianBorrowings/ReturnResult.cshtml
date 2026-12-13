@@ -1,0 +1,26 @@
+@model Library_Management_System.ViewModels.Librarian.ReturnResultViewModel
+@{
+    ViewData["Title"] = "Return complete";
+}
+<div class="alert alert-success" role="status"><h1 class="h4">Return completed</h1><p class="mb-0">The copy was marked Available and the borrowing history was preserved.</p></div>
+<p class="text-muted">Return time: @Model.ReturnedAtPakistan.ToString("yyyy-MM-dd HH:mm:ss") (@Model.PakistanTimeZoneName)</p>
+<dl class="row">
+    <dt class="col-sm-3">Borrower</dt><dd class="col-sm-9">@Model.BorrowerName</dd>
+    <dt class="col-sm-3">Book</dt><dd class="col-sm-9">@Model.BookTitle</dd>
+    <dt class="col-sm-3">Physical copy</dt><dd class="col-sm-9">@Model.AccessionNumber</dd>
+    @if (Model.NewChargeAmount.HasValue)
+    {
+        <dt class="col-sm-3">Completed overdue hours</dt><dd class="col-sm-9">@Model.CompletedOverdueHours</dd>
+        <dt class="col-sm-3">New fine charge</dt><dd class="col-sm-9">@Model.NewChargeAmount.Value.ToString("0.00")</dd>
+    }
+    else
+    {
+        <dt class="col-sm-3">New fine charge</dt><dd class="col-sm-9">No positive fine was due for this return.</dd>
+    }
+    @if (Model.FineStatus is not null)
+    {
+        <dt class="col-sm-3">Fine account</dt><dd class="col-sm-9">@Model.FineStatus · outstanding @Model.OutstandingAmount?.ToString("0.00")</dd>
+    }
+</dl>
+<a asp-action="Details" asp-route-id="@Model.BorrowingId" class="btn btn-outline-primary">Borrowing details</a>
+<a asp-action="ActiveBorrowings" class="btn btn-link">Active borrowings</a>

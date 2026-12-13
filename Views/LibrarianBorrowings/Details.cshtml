@@ -1,0 +1,24 @@
+@model Library_Management_System.ViewModels.Librarian.BorrowingDetailsViewModel
+@{
+    ViewData["Title"] = "Borrowing details";
+}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3"><div><h1 class="mb-1">Borrowing details</h1><span class="badge @(Model.Status == "Active" ? "text-bg-primary" : "text-bg-secondary")">@Model.Status</span></div>
+    @if (Model.Status == "Active" && Model.CopyStatus == "Borrowed") { <a asp-action="ReturnConfirmation" asp-route-id="@Model.BorrowingId" class="btn btn-primary">Return copy</a> }
+</div>
+@if (TempData["Error"] is string error) { <div class="alert alert-danger" role="alert">@error</div> }
+@if (TempData["Success"] is string success) { <div class="alert alert-success" role="status">@success</div> }
+<p class="small text-muted">Times shown in @Model.PakistanTimeZoneName</p>
+<dl class="row">
+    <dt class="col-sm-3">Borrower</dt><dd class="col-sm-9">@Model.BorrowerName (@(Model.BorrowerEmail.Length == 0 ? "No email" : Model.BorrowerEmail))</dd>
+    <dt class="col-sm-3">Book</dt><dd class="col-sm-9">@Model.BookTitle — @Model.ISBN</dd>
+    <dt class="col-sm-3">Physical copy</dt><dd class="col-sm-9">@Model.AccessionNumber · current copy status: @Model.CopyStatus</dd>
+    <dt class="col-sm-3">Issued by</dt><dd class="col-sm-9">@Model.IssuedByName</dd>
+    <dt class="col-sm-3">Received by</dt><dd class="col-sm-9">@(Model.ReceivedByName ?? "—")</dd>
+    <dt class="col-sm-3">Issued (PKT)</dt><dd class="col-sm-9">@Model.IssuedAtPakistan.ToString("yyyy-MM-dd HH:mm:ss")</dd>
+    <dt class="col-sm-3">Due (PKT)</dt><dd class="col-sm-9">@Model.DueAtPakistan.ToString("yyyy-MM-dd HH:mm:ss")</dd>
+    <dt class="col-sm-3">Returned (PKT)</dt><dd class="col-sm-9">@(Model.ReturnedAtPakistan?.ToString("yyyy-MM-dd HH:mm:ss") ?? "—")</dd>
+    <dt class="col-sm-3">Book-price snapshot</dt><dd class="col-sm-9">@Model.BookPriceSnapshot.ToString("0.00")</dd>
+    @if (Model.ChargeAmount.HasValue) { <dt class="col-sm-3">Completed overdue hours</dt><dd class="col-sm-9">@Model.CompletedOverdueHours</dd><dt class="col-sm-3">Charge for this borrowing</dt><dd class="col-sm-9">@Model.ChargeAmount.Value.ToString("0.00")</dd> }
+    @if (Model.FineStatus is not null) { <dt class="col-sm-3">Fine account</dt><dd class="col-sm-9">@Model.FineStatus · outstanding @Model.FineOutstandingAmount?.ToString("0.00")</dd> }
+</dl>
+<a asp-action="SearchBorrowings" class="btn btn-link px-0">Back to borrowing search</a>

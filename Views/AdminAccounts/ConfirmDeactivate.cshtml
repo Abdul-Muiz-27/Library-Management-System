@@ -1,0 +1,17 @@
+@model Library_Management_System.ViewModels.Admin.AccountConfirmationViewModel
+@{
+    ViewData["Title"] = "Deactivate account";
+}
+
+<h1>Deactivate account</h1>
+<p>Deactivate <strong>@Model.UserName</strong>? The account and its transaction history will be preserved, and active sessions will be rejected.</p>
+<form asp-action="Deactivate" asp-route-id="@Model.Id" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="form-check mb-3">
+        <input asp-for="Confirm" class="form-check-input" />
+        <label asp-for="Confirm" class="form-check-label"></label>
+    </div>
+    <button type="submit" class="btn btn-warning">Deactivate account</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

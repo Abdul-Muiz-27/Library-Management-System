@@ -1,0 +1,73 @@
+@model Library_Management_System.ViewModels.Admin.AccountListViewModel
+@{
+    ViewData["Title"] = "Account management";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1>Account management</h1>
+        <p class="text-muted mb-0">Create and manage Librarian and User accounts.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">Create account</a>
+</div>
+
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success" role="status">@success</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger" role="alert">@error</div>
+}
+
+<form method="get" asp-action="Index" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <label for="search" class="visually-hidden">Search username or email</label>
+        <input id="search" name="search" value="@Model.Search" class="form-control" placeholder="Search username or email" />
+    </div>
+    <div class="col-md-3">
+        <label for="isActive" class="visually-hidden">Account status</label>
+        <select id="isActive" name="isActive" class="form-select">
+            <option value="">All account statuses</option>
+            <option value="true" selected="@(Model.IsActive == true)">Active</option>
+            <option value="false" selected="@(Model.IsActive == false)">Inactive</option>
+        </select>
+    </div>
+    <div class="col-auto"><button type="submit" class="btn btn-outline-primary">Filter</button></div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var account in Model.Accounts)
+        {
+            <tr>
+                <td>@account.UserName</td>
+                <td>@(account.Email ?? "—")</td>
+                <td>@account.Roles</td>
+                <td>@(account.IsActive ? "Active" : "Inactive")</td>
+                <td class="text-nowrap">
+                    <a asp-action="Edit" asp-route-id="@account.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    @if (account.IsActive)
+                    {
+                        <a asp-action="Deactivate" asp-route-id="@account.Id" class="btn btn-sm btn-outline-warning">Deactivate</a>
+                    }
+                    else
+                    {
+                        <a asp-action="Reactivate" asp-route-id="@account.Id" class="btn btn-sm btn-outline-success">Reactivate</a>
+                    }
+                    <a asp-action="Delete" asp-route-id="@account.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+@if (Model.Accounts.Count == 0)
+{
+    <p class="text-muted">No accounts match this search.</p>
+}

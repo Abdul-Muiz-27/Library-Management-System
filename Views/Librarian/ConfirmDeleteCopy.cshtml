@@ -1,0 +1,24 @@
+@model Library_Management_System.ViewModels.Librarian.BookCopyDeleteViewModel
+@{
+    ViewData["Title"] = "Delete physical copy";
+}
+<h1>Delete physical copy</h1>
+<p><strong>@Model.AccessionNumber</strong> — @Model.BookTitle</p>
+<p>Current status: <strong>@Model.Status</strong></p>
+@if (!Model.CanDelete)
+{
+    <div class="alert alert-warning" role="alert">
+        This copy cannot be permanently deleted because it has @(Model.HasBorrowingHistory ? "borrowing history" : "")@(Model.HasBorrowingHistory && Model.HasFineRecords ? " and " : "")@(Model.HasFineRecords ? "fine records" : ""). Its history will be preserved.
+    </div>
+    <a asp-action="Copies" asp-route-id="@Model.BookId" class="btn btn-primary">Back to copies</a>
+}
+else
+{
+    <div class="alert alert-danger" role="alert">This permanent deletion cannot be undone. The server will check again for related history before deleting.</div>
+    <form asp-action="DeleteCopy" asp-route-id="@Model.BookCopyId" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="confirm" value="true" />
+        <button type="submit" class="btn btn-danger">Delete copy</button>
+        <a asp-action="Copies" asp-route-id="@Model.BookId" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+}

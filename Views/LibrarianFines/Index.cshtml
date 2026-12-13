@@ -1,0 +1,76 @@
+@model Library_Management_System.ViewModels.Librarian.FineAccountListViewModel
+@{
+    ViewData["Title"] = "Fine management";
+}
+
+<h1>Fine management</h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <label for="search" class="form-label">Search borrower, title, ISBN, or accession number</label>
+        <input id="search" name="search" value="@Model.Search" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <label for="status" class="form-label">Status</label>
+        <select id="status" name="status" class="form-select">
+            <option value="" selected="@(Model.Status is null)">All statuses</option>
+            <option value="Unpaid" selected="@(Model.Status == "Unpaid")">Unpaid</option>
+            <option value="Paid" selected="@(Model.Status == "Paid")">Paid</option>
+        </select>
+    </div>
+    <div class="col-md-3 d-flex align-items-end gap-2">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+    </div>
+</form>
+
+<p class="text-muted">@Model.TotalCount fine account(s), grouped by borrower and physical copy.</p>
+
+@if (Model.Accounts.Count == 0)
+{
+    <div class="alert alert-info">No fine accounts match this search.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Borrower</th><th>Book</th><th>ISBN</th><th>Accession</th>
+                    <th class="text-end">Outstanding</th><th>Status</th><th>Created (UTC)</th><th>Updated (UTC)</th><th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var account in Model.Accounts)
+            {
+                <tr>
+                    <td>@account.BorrowerUserName<br /><small class="text-muted">@account.BorrowerEmail</small></td>
+                    <td>@account.BookTitle</td>
+                    <td>@account.ISBN</td>
+                    <td>@account.AccessionNumber</td>
+                    <td class="text-end">@account.OutstandingAmount.ToString("0.00")</td>
+                    <td>@account.Status</td>
+                    <td>@account.CreatedAtUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                    <td>@account.UpdatedAtUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                    <td><a asp-action="Details" asp-route-id="@account.FineId" class="btn btn-sm btn-outline-primary">Details</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav aria-label="Fine accounts pages">
+            <ul class="pagination">
+                <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-search="@Model.Search" asp-route-status="@Model.Status" asp-route-page="@(Model.Page - 1)">Previous</a>
+                </li>
+                <li class="page-item disabled"><span class="page-link">Page @Model.Page of @Model.TotalPages</span></li>
+                <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-search="@Model.Search" asp-route-status="@Model.Status" asp-route-page="@(Model.Page + 1)">Next</a>
+                </li>
+            </ul>
+        </nav>
+    }
+}

@@ -1,0 +1,23 @@
+@model Library_Management_System.ViewModels.Librarian.IssueUserSearchViewModel
+@{
+    ViewData["Title"] = "Issue book";
+}
+<div class="d-flex justify-content-between align-items-start gap-2 mb-3"><div><h1 class="mb-1">Issue a physical copy</h1><p class="text-muted mb-0">Search for a registered User to check borrowing eligibility.</p></div><a asp-action="ActiveBorrowings" class="btn btn-outline-secondary">Active borrowings</a></div>
+<form method="get" asp-action="IssueBook" class="row g-2 mb-4">
+    <div class="col-md-7"><label for="search" class="visually-hidden">Search username or email</label><input id="search" name="search" value="@Model.Search" class="form-control" placeholder="Search username or email" /></div>
+    <div class="col-auto"><button type="submit" class="btn btn-primary">Find User</button><a asp-action="IssueBook" class="btn btn-link">Clear</a></div>
+</form>
+@if (!string.IsNullOrWhiteSpace(Model.Search) && Model.Users.Count == 0)
+{
+    <div class="alert alert-light border">No User-role accounts match that search.</div>
+}
+else if (Model.Users.Count > 0)
+{
+    <div class="table-responsive"><table class="table table-striped align-middle"><thead><tr><th>Username</th><th>Email</th><th>Account</th><th></th></tr></thead><tbody>
+    @foreach (var user in Model.Users)
+    {
+        <tr><td>@user.UserName</td><td>@(user.Email ?? "—")</td><td><span class="badge @(user.IsActive ? "text-bg-success" : "text-bg-secondary")">@(user.IsActive ? "Active" : "Inactive")</span></td><td><a asp-action="SelectIssueUser" asp-route-userId="@user.Id" class="btn btn-sm btn-outline-primary">Check eligibility</a></td></tr>
+    }
+    </tbody></table></div>
+    <p class="small text-muted">Showing up to 50 matching User accounts. Inactive accounts are listed for clarity but cannot borrow.</p>
+}

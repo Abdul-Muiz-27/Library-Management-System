@@ -1,0 +1,60 @@
+@model Library_Management_System.ViewModels.Librarian.FineAccountDetailsViewModel
+@{
+    ViewData["Title"] = "Fine account details";
+}
+
+<h1>Fine account details</h1>
+@if (TempData["FineMessage"] is string message)
+{
+    <div class="alert alert-info">@message</div>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">Fine account</dt><dd class="col-sm-9">@Model.FineId</dd>
+    <dt class="col-sm-3">Borrower</dt><dd class="col-sm-9">@Model.BorrowerUserName @if (!string.IsNullOrWhiteSpace(Model.BorrowerEmail)) { <span class="text-muted">(@Model.BorrowerEmail)</span> }</dd>
+    <dt class="col-sm-3">Book</dt><dd class="col-sm-9">@Model.BookTitle</dd>
+    <dt class="col-sm-3">ISBN</dt><dd class="col-sm-9">@Model.ISBN</dd>
+    <dt class="col-sm-3">Physical copy</dt><dd class="col-sm-9">@Model.AccessionNumber (copy ID @Model.BookCopyId)</dd>
+    <dt class="col-sm-3">Outstanding balance</dt><dd class="col-sm-9">@Model.OutstandingAmount.ToString("0.00")</dd>
+    <dt class="col-sm-3">Status</dt><dd class="col-sm-9">@Model.Status</dd>
+    <dt class="col-sm-3">Created (UTC)</dt><dd class="col-sm-9">@Model.CreatedAtUtc.ToString("yyyy-MM-dd HH:mm:ss")</dd>
+    <dt class="col-sm-3">Updated (UTC)</dt><dd class="col-sm-9">@Model.UpdatedAtUtc.ToString("yyyy-MM-dd HH:mm:ss")</dd>
+</dl>
+
+@if (Model.Status == "Unpaid" && Model.OutstandingAmount > 0m)
+{
+    <a asp-action="ConfirmMarkPaid" asp-route-id="@Model.FineId" class="btn btn-primary mb-3">Mark as Paid</a>
+}
+<a asp-action="Index" class="btn btn-outline-secondary mb-3">Back to fine accounts</a>
+
+<h2>Fine charge history</h2>
+@if (Model.Charges.Count == 0)
+{
+    <p>No FineCharge records are associated with this account.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr><th>Borrowing</th><th>Issued (UTC)</th><th>Due (UTC)</th><th>Returned (UTC)</th><th>Completed hours</th><th>Price snapshot</th><th>Rate snapshot</th><th>Charge</th><th>Calculated (UTC)</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var charge in Model.Charges)
+            {
+                <tr>
+                    <td>@charge.BorrowingId</td>
+                    <td>@charge.IssuedAtUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                    <td>@charge.DueAtUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                    <td>@charge.ReturnedAtUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                    <td>@charge.CompletedOverdueHours</td>
+                    <td>@charge.BookPriceSnapshot.ToString("0.00")</td>
+                    <td>@charge.FineRateSnapshot</td>
+                    <td>@charge.ChargeAmount.ToString("0.00")</td>
+                    <td>@charge.CalculatedAtUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

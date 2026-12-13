@@ -1,0 +1,18 @@
+@model Library_Management_System.ViewModels.Librarian.BorrowingDetailsViewModel
+@{
+    ViewData["Title"] = "Confirm return";
+}
+<h1>Confirm book return</h1>
+<div class="alert alert-info">Confirm that the physical copy below has been received. The server will record the return time in UTC and calculate any fine from the borrowing snapshots.</div>
+<dl class="row">
+    <dt class="col-sm-3">Borrower</dt><dd class="col-sm-9">@Model.BorrowerName</dd>
+    <dt class="col-sm-3">Book</dt><dd class="col-sm-9">@Model.BookTitle</dd>
+    <dt class="col-sm-3">Physical copy</dt><dd class="col-sm-9">@Model.AccessionNumber · @Model.CopyStatus</dd>
+    <dt class="col-sm-3">Due (PKT)</dt><dd class="col-sm-9">@Model.DueAtPakistan.ToString("yyyy-MM-dd HH:mm:ss")</dd>
+    <dt class="col-sm-3">Time zone</dt><dd class="col-sm-9">@Model.PakistanTimeZoneName</dd>
+</dl>
+<form asp-action="ConfirmReturn" asp-route-id="@Model.BorrowingId" method="post">
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-primary">Confirm return</button>
+    <a asp-action="Details" asp-route-id="@Model.BorrowingId" class="btn btn-outline-secondary">Cancel</a>
+</form>
